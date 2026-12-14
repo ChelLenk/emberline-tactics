@@ -1,7 +1,7 @@
 // Emberline Tactics — hand-in program (Node 22, standard library only).
 // The game is game/: a static canvas turn-based tactics game (initiative turn
 // order, terrain cover, flanking, damage forecasts, five hero classes, six enemy kinds,
-// brace, enemy AI, four missions) that plays offline in a desktop
+// brace, enemy AI, five missions) that plays offline in a desktop
 // browser. This program copies game/ and screenshots/ to /output and writes
 // /output/dossier.json with the vendored make.fun library, unchanged.
 // Locally:  mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts

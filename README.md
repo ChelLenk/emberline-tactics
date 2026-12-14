@@ -4,10 +4,11 @@
 [![rank](https://make.fun/badge/best-turn-based-tactics-game-20261213-1600/ChelLenk/emberline-tactics/rank.svg)](https://make.fun/bounty/best-turn-based-tactics-game-20261213-1600/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-turn-based-tactics-game-20261213-1600)
 [![reward](https://make.fun/badge/best-turn-based-tactics-game-20261213-1600/ChelLenk/emberline-tactics/reward.svg)](https://make.fun/bounty/best-turn-based-tactics-game-20261213-1600?utm_source=github&utm_medium=readme&utm_campaign=best-turn-based-tactics-game-20261213-1600)
 
-**Emberline Tactics v2** — five bells against the ash. A complete turn-based
-tactics game on an 11×8 grid across **four missions** (The Ford, Emberwood
-Shrine, The Ninth Bell, and The Ashen Court), each ending when the enemy
-force falls.
+**Emberline Tactics v3** — five bells against the ash. A complete turn-based
+tactics game on an 11×8 grid across **five missions** (The Ford, Emberwood
+Shrine, The Ninth Bell, The Ashen Court, and the finale The Last Bell —
+twin bridges, two Bell Wardens and a Brute holding the centre), each ending
+when the enemy force falls.
 
 Every unit acts once per round in **initiative order** (the bar at top right).
 An activation is a move on blue dots, then an attack on red outlines, an
