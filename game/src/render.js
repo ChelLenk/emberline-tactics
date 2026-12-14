@@ -509,7 +509,7 @@ function drawEndScreen(ctx, state, ui) {
     text(ctx, u.hp > 0 ? u.hp + " HP" : "fallen", ux, 470, 13, u.hp > 0 ? "#a8d8a8" : "#ff8a7a", "center", 700);
   });
   if (state.screen === "campaign") {
-    text(ctx, "All four missions cleared. The emberline holds.", cx, 522, 19, DIM, "center", 700);
+    text(ctx, "All five missions cleared. The emberline holds.", cx, 522, 19, DIM, "center", 700);
   } else if (won && state.missionIdx < MISSIONS.length - 1) {
     text(ctx, "Next: " + MISSIONS[state.missionIdx + 1].name, cx, 522, 19, DIM, "center", 700);
   }
@@ -526,31 +526,35 @@ function drawTitle(ctx, state, ui, time) {
   grad.addColorStop(0, "#1c2418"); grad.addColorStop(0.6, "#2c2416"); grad.addColorStop(1, "#171208");
   ctx.fillStyle = grad; ctx.fillRect(0, 0, VIEW.w, VIEW.h);
   // A readable mini-board behind the title: the real mission-2 map, dimmed.
-  ctx.globalAlpha = 0.5;
+  ctx.globalAlpha = 0.3;
   ctx.save(); ctx.translate(272, 0);
   drawTerrain(ctx, state, time);
   drawUnits(ctx, state, ui, time);
   ctx.restore();
   ctx.globalAlpha = 1;
-  ctx.fillStyle = "rgba(10,8,5,0.55)"; ctx.fillRect(0, 0, VIEW.w, VIEW.h);
+  ctx.fillStyle = "rgba(10,8,5,0.78)"; ctx.fillRect(0, 0, VIEW.w, VIEW.h);
   const cx = VIEW.w / 2;
-  text(ctx, "EMBERLINE", cx, 210, 84, GOLD, "center", 800);
-  text(ctx, "T A C T I C S", cx, 272, 44, INK, "center", 800);
-  text(ctx, "Five bells against the ash. Grid tactics where terrain, flanking", cx, 322, 20, "#ffe9b8", "center", 700);
-  text(ctx, "and the turn order decide — every shot previewed before it flies.", cx, 350, 20, "#ffe9b8", "center", 700);
+  // Dark panel behind the title block so text never fights board units.
+  ctx.fillStyle = "rgba(10,8,5,0.55)";
+  rr(ctx, cx - 470, 104, 940, 330, 18); ctx.fill();
+  ctx.strokeStyle = "rgba(232,179,75,0.35)"; ctx.lineWidth = 1.5; ctx.stroke();
+  text(ctx, "EMBERLINE", cx, 196, 84, GOLD, "center", 800);
+  text(ctx, "T A C T I C S", cx, 254, 44, INK, "center", 800);
+  text(ctx, "Five bells against the ash. Grid tactics where terrain, flanking", cx, 300, 20, "#ffe9b8", "center", 700);
+  text(ctx, "and the turn order decide — every shot previewed before it flies.", cx, 326, 20, "#ffe9b8", "center", 700);
   const how = [
     "Move on blue dots, strike red outlines. Forest and hills give cover; high ground adds attack.",
     "Allies beside an enemy flank it: +10% hit and +1 damage each. Watch the initiative bar (top right).",
-    "Each unit: move, then attack / ability / heal / brace (+5 ward). Four missions; the map ends when the enemy falls.",
+    "Each unit: move, then attack / ability / heal / brace (+5 ward). Five missions; the map ends when the enemy falls.",
   ];
-  how.forEach((l, i) => text(ctx, l, cx, 404 + i * 28, 16.5, DIM, "center", 600));
+  how.forEach((l, i) => text(ctx, l, cx, 370 + i * 26, 16.5, DIM, "center", 600));
   for (const b of ui.buttons || []) {
     ctx.fillStyle = b.hot ? "#8a6420" : "rgba(232,179,75,0.20)";
     rr(ctx, b.x, b.y, b.w, b.h, 10); ctx.fill();
     ctx.strokeStyle = GOLD; ctx.lineWidth = 2.5; ctx.stroke();
-    text(ctx, b.label, b.x + b.w / 2, b.y + b.h / 2 + 7, 20, INK, "center", 800);
+    text(ctx, b.label, b.x + b.w / 2, b.y + b.h / 2 + 6, b.hot ? 20 : 17.5, INK, "center", 800);
   }
-  text(ctx, "Mouse or WASD/arrows + Enter · Tab cycles · Esc cancels · M mutes", cx, 660, 15, DIM, "center");
+  text(ctx, "Mouse or WASD/arrows + Enter · Tab cycles · Esc cancels · M mutes", cx, 620, 15, DIM, "center");
 }
 
 export function draw(ctx, state, ui, time) {

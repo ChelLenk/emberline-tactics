@@ -88,7 +88,7 @@ export const CLASSES = {
 export const PLAYER_SQUAD = ["blade", "lancer", "archer", "ember", "mender"];
 export const PLAYER_NAMES = ["Sera", "Piotr", "Wren", "Ines", "Tomas"];
 
-// Four missions, played in order. Terrain rows are 11 wide, 8 tall.
+// Five missions, played in order. Terrain rows are 11 wide, 8 tall.
 export const MISSIONS = [
   {
     name: "Mission 1 — The Ford",
@@ -153,5 +153,21 @@ export const MISSIONS = [
     ],
     players: [[3, 7], [4, 6], [2, 7], [6, 6], [7, 7]],
     enemies: [["warden", 4, 1], ["warden", 6, 1], ["hexer", 5, 0], ["shade", 1, 2], ["shade", 9, 2], ["brute", 5, 3], ["spitter", 10, 4], ["husk", 0, 4]],
+  },
+  {
+    name: "Mission 5 — The Last Bell",
+    objective: "Defeat the Last Bell's court. Cross either bridge.",
+    rows: [
+      ".F.#.S.#.F.",
+      ".H.F...F.H.",
+      "..F.#.#.F..",
+      ".H...B...H.",
+      "~~~B~~~B~~~",
+      ".F...F...F.",
+      "..H..S..H..",
+      "..F.....F..",
+    ],
+    players: [[3, 7], [4, 6], [2, 7], [6, 6], [7, 7]],
+    enemies: [["warden", 4, 1], ["warden", 6, 1], ["hexer", 5, 0], ["hexer", 5, 2], ["brute", 5, 3], ["shade", 1, 3], ["shade", 9, 3], ["spitter", 0, 2], ["husk", 10, 2]],
   },
 ];

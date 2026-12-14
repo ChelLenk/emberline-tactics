@@ -468,10 +468,11 @@ function refreshButtons() {
   const w = VIEW.w - PANEL_X - 24;
   if (state.screen === "title") {
     ui.buttons = [
-      { id: "start0", label: "▶  START — Mission 1: The Ford", x: VIEW.w / 2 - 230, y: 500, w: 460, h: 48, enabled: true, hot: true },
-      { id: "start1", label: "Mission 2 — Shrine", x: VIEW.w / 2 - 230, y: 556, w: 224, h: 40, enabled: true },
-      { id: "start2", label: "Mission 3 — Ninth Bell", x: VIEW.w / 2 + 6, y: 556, w: 224, h: 40, enabled: true },
-      { id: "start3", label: "Mission 4 — The Ashen Court (Bell Wardens)", x: VIEW.w / 2 - 230, y: 604, w: 460, h: 40, enabled: true },
+      { id: "start0", label: "▶  START — Mission 1: The Ford", x: VIEW.w / 2 - 230, y: 444, w: 460, h: 44, enabled: true, hot: true },
+      { id: "start1", label: "Mission 2 — Shrine", x: VIEW.w / 2 - 230, y: 496, w: 224, h: 38, enabled: true },
+      { id: "start2", label: "Mission 3 — Ninth Bell", x: VIEW.w / 2 + 6, y: 496, w: 224, h: 38, enabled: true },
+      { id: "start3", label: "Mission 4 — Ashen Court", x: VIEW.w / 2 - 230, y: 542, w: 224, h: 38, enabled: true },
+      { id: "start4", label: "Mission 5 — The Last Bell", x: VIEW.w / 2 + 6, y: 542, w: 224, h: 38, enabled: true },
     ];
     return;
   }
@@ -505,6 +506,7 @@ function pressButton(id) {
   else if (id === "start1") startMission(1);
   else if (id === "start2") startMission(2);
   else if (id === "start3") startMission(3);
+  else if (id === "start4") startMission(4);
   else if (id === "next") startMission(Math.min(MISSIONS.length - 1, state.missionIdx + 1));
   else if (id === "retry") startMission(state.screen === "campaign" ? 0 : state.missionIdx);
   else if (id === "title") { state.screen = "title"; setupTitleBackdrop(); refreshButtons(); }
