@@ -1,7 +1,8 @@
 // Emberline Tactics — game state and turn flow.
 // Initiative order: every unit acts once per round, fastest first (the bar at
 // top right). An activation is: optional move, then attack / ability / heal /
-// wait. Enemies plan with ai.js; every strike is previewed by combat.js.
+// brace (wait behind +5 ward). Enemies plan with ai.js; every strike is
+// previewed by combat.js.
 
 import { VIEW, BOARD, PANEL_X, CLASSES, MISSIONS, PLAYER_SQUAD, PLAYER_NAMES } from "./config.js";
 import { reachableTiles, pathTo, rangeTiles, canTarget, abilityTiles, unitAt, key, manhattan } from "./board.js";
@@ -158,7 +159,7 @@ function beginActivation(fromIdx) {
     mode = "move";
     refreshMoveTiles(unit);
     ui.hint = unit.name + "'s turn — blue dots are move range (" + unit.cls.move +
-      "). Click a tile to move, an enemy in red to strike, or Wait. " + unit.cls.desc;
+      "). Click a tile to move, an enemy in red to strike, or Brace (+5 ward). " + unit.cls.desc;
     sfx.select();
   }
   refreshButtons();
@@ -356,8 +357,8 @@ function playerMove(unit, x, y) {
     refreshTargetTiles(unit);
     const foes = alive("enemy").filter((e) => canTarget(state, unit, unit, e));
     ui.hint = foes.length
-      ? unit.name + " moved. Red outlines are in range — hover for the forecast, click to strike. Or Ability / Wait / Undo."
-      : unit.name + " moved; no enemy in range. Ability, heal an ally, or Wait.";
+      ? unit.name + " moved. Red outlines are in range — hover for the forecast, click to strike. Or Ability / Brace / Undo."
+      : unit.name + " moved; no enemy in range. Ability, heal an ally, or Brace (+5 ward).";
     refreshButtons();
   });
 }
@@ -393,7 +394,7 @@ function clickTile(x, y) {
       return;
     }
     targeting = "attack"; ui.abilityPreview = null;
-    ui.hint = "Ability cancelled — pick a red-outlined enemy, or Wait.";
+    ui.hint = "Ability cancelled — pick a red-outlined enemy, or Brace.";
     refreshButtons();
     return;
   }
@@ -467,9 +468,10 @@ function refreshButtons() {
   const w = VIEW.w - PANEL_X - 24;
   if (state.screen === "title") {
     ui.buttons = [
-      { id: "start0", label: "▶  START — Mission 1: The Ford", x: VIEW.w / 2 - 230, y: 512, w: 460, h: 52, enabled: true, hot: true },
-      { id: "start1", label: "Mission 2 — Shrine", x: VIEW.w / 2 - 230, y: 576, w: 224, h: 44, enabled: true },
-      { id: "start2", label: "Mission 3 — Ninth Bell", x: VIEW.w / 2 + 6, y: 576, w: 224, h: 44, enabled: true },
+      { id: "start0", label: "▶  START — Mission 1: The Ford", x: VIEW.w / 2 - 230, y: 500, w: 460, h: 48, enabled: true, hot: true },
+      { id: "start1", label: "Mission 2 — Shrine", x: VIEW.w / 2 - 230, y: 556, w: 224, h: 40, enabled: true },
+      { id: "start2", label: "Mission 3 — Ninth Bell", x: VIEW.w / 2 + 6, y: 556, w: 224, h: 40, enabled: true },
+      { id: "start3", label: "Mission 4 — The Ashen Court (Bell Wardens)", x: VIEW.w / 2 - 230, y: 604, w: 460, h: 40, enabled: true },
     ];
     return;
   }
@@ -492,7 +494,7 @@ function refreshButtons() {
     { id: "ability", label: "✦ " + (unit ? unit.cls.ability.name : "Ability"),
       x: bx(1), y: 438, w: bw, h: 40,
       enabled: !!mine && unit.cooldown <= 0, hot: targeting === "ability" },
-    { id: "wait", label: "⏳ Wait", x: bx(2), y: 438, w: bw, h: 40, enabled: !!mine },
+    { id: "wait", label: "🛡 Brace +5", x: bx(2), y: 438, w: bw, h: 40, enabled: !!mine },
     { id: "undo", label: "↩ Undo move", x: bx(3), y: 438, w: bw, h: 40, enabled: !!mine && !!movedFrom },
   ];
 }
@@ -502,6 +504,7 @@ function pressButton(id) {
   if (id === "start0") startMission(0);
   else if (id === "start1") startMission(1);
   else if (id === "start2") startMission(2);
+  else if (id === "start3") startMission(3);
   else if (id === "next") startMission(Math.min(MISSIONS.length - 1, state.missionIdx + 1));
   else if (id === "retry") startMission(state.screen === "campaign" ? 0 : state.missionIdx);
   else if (id === "title") { state.screen = "title"; setupTitleBackdrop(); refreshButtons(); }
@@ -527,7 +530,13 @@ function pressButton(id) {
   } else if (id === "ability-confirm") {
     resolveAbility(unit, { x: unit.x, y: unit.y }, () => endActivation(state.turnIdx));
   } else if (id === "wait") {
-    log(unit.name + " waits" + (state.rows[unit.y][unit.x] === "F" ? " in the emberwood." : "."));
+    // Brace: ending an activation defensively grants +5 ward, so holding a
+    // bridge, shrine or chokepoint is a real decision, not a skipped turn.
+    unit.ward = Math.max(unit.ward, 5);
+    floater(unit.x, unit.y, "+5 ward — braced", "#9ad6ff", 17);
+    burst(unit.x, unit.y, "#9ad6ff", 8);
+    log(unit.name + " braces" + (state.rows[unit.y][unit.x] === "F" ? " in the emberwood" : "") +
+      " (+5 ward).");
     endActivation(state.turnIdx);
   } else if (id === "undo") undoMove(unit);
   refreshButtons();

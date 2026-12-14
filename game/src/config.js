@@ -77,12 +77,18 @@ export const CLASSES = {
     ability: { name: "Wither", cd: 3, kind: "firestorm", desc: "Splash hexfire; burns." },
     desc: "Splash caster. Spread out or burn together.",
   },
+  warden: {
+    name: "Bell Warden", team: "enemy", hp: 36, atk: 12, def: 4, move: 3, range: [1, 2], speed: 5,
+    color: "#d8a03c", dark: "#7a5514", weapon: "Tolling bell",
+    ability: { name: "Toll", cd: 3, kind: "firestorm", desc: "The bell tolls: splash fire on a target and its neighbours; burns." },
+    desc: "Armoured bell-keeper of the Ashen Court. Splashes clustered squads.",
+  },
 };
 
 export const PLAYER_SQUAD = ["blade", "lancer", "archer", "ember", "mender"];
 export const PLAYER_NAMES = ["Sera", "Piotr", "Wren", "Ines", "Tomas"];
 
-// Three missions, played in order. Terrain rows are 11 wide, 8 tall.
+// Four missions, played in order. Terrain rows are 11 wide, 8 tall.
 export const MISSIONS = [
   {
     name: "Mission 1 — The Ford",
@@ -131,5 +137,21 @@ export const MISSIONS = [
     ],
     players: [[3, 7], [4, 6], [2, 7], [6, 6], [7, 7]],
     enemies: [["brute", 5, 2], ["hexer", 4, 0], ["hexer", 6, 0], ["shade", 1, 3], ["shade", 9, 3], ["spitter", 0, 1], ["husk", 5, 4]],
+  },
+  {
+    name: "Mission 4 — The Ashen Court",
+    objective: "Defeat the Bell Wardens and their court. Brace against the tolling.",
+    rows: [
+      ".F..#S#..F.",
+      "....F.F....",
+      ".H..F.F..H.",
+      "..F..B..F..",
+      "....~~~....",
+      ".F..B.B..F.",
+      "..H.....H..",
+      "....S.S....",
+    ],
+    players: [[3, 7], [4, 6], [2, 7], [6, 6], [7, 7]],
+    enemies: [["warden", 4, 1], ["warden", 6, 1], ["hexer", 5, 0], ["shade", 1, 2], ["shade", 9, 2], ["brute", 5, 3], ["spitter", 10, 4], ["husk", 0, 4]],
   },
 ];

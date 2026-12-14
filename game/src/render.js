@@ -58,6 +58,25 @@ function drawTerrain(ctx, state, time) {
       ctx.lineWidth = 1;
       ctx.strokeRect(px + 0.5, py + 0.5, BOARD.tile - 1, BOARD.tile - 1);
       const c = tileCenter(x, y);
+      if (ch === ".") {
+        // Deterministic grass tufts, stones and ember motes so plain tiles
+        // read as a lived-in battlefield, not flat colour.
+        const seed = (x * 37 + y * 91) % 13;
+        ctx.strokeStyle = "rgba(140,190,110,0.55)"; ctx.lineWidth = 2;
+        for (let i = 0; i < 3; i++) {
+          const gx = px + 12 + ((seed * 17 + i * 19) % 40), gy = py + 46 - ((seed * 11 + i * 13) % 26);
+          ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx - 3, gy - 9);
+          ctx.moveTo(gx + 4, gy); ctx.lineTo(gx + 6, gy - 11); ctx.stroke();
+        }
+        if (seed % 4 === 0) {
+          ctx.fillStyle = "rgba(190,185,170,0.5)";
+          ctx.beginPath(); ctx.ellipse(px + 18 + seed * 3, py + 20 + seed * 2, 6, 4, 0.4, 0, Math.PI * 2); ctx.fill();
+        }
+        if (seed % 5 === 0) {
+          ctx.fillStyle = "rgba(255,150,60,0.8)";
+          ctx.beginPath(); ctx.arc(px + 44, py + 16 + (seed % 3) * 6, 2, 0, Math.PI * 2); ctx.fill();
+        }
+      }
       if (ch === "F") drawTree(ctx, c.x - 12, c.y + 8, 0.9), drawTree(ctx, c.x + 13, c.y + 12, 0.7), drawTree(ctx, c.x + 2, c.y - 6, 0.8);
       if (ch === "H") {
         ctx.fillStyle = "rgba(0,0,0,0.22)";
@@ -232,6 +251,26 @@ export function drawUnitArt(ctx, classId, color, dark, cx, cy, s = 1, flip = 1) 
     ctx.fillStyle = "#ffd8ea"; ctx.beginPath(); ctx.arc(15, -17, 2.5, 0, Math.PI * 2); ctx.fill();
     ctx.strokeStyle = dark; ctx.lineWidth = 3;
     ctx.beginPath(); ctx.moveTo(8, 6); ctx.lineTo(14, -8); ctx.stroke();
+  } else if (classId === "warden") {
+    // A walking bell: flared bronze body, clapper, ember core.
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.moveTo(-8, -26); ctx.quadraticCurveTo(-14, -6, -19, 14);
+    ctx.lineTo(19, 14); ctx.quadraticCurveTo(14, -6, 8, -26);
+    ctx.quadraticCurveTo(0, -32, -8, -26); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = "rgba(0,0,0,0.5)"; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = dark; ctx.fillRect(-19, 10, 38, 6);
+    ctx.fillStyle = "#5c4426"; ctx.fillRect(-3, -38, 6, 9);
+    ctx.beginPath(); ctx.arc(0, -39, 5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#2c1c08"; // dark mouth of the bell
+    ctx.beginPath(); ctx.ellipse(0, -2, 8, 11, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#ffb03c"; // ember clapper-eye
+    ctx.beginPath(); ctx.arc(0, -2, 4, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#fff0b0"; ctx.beginPath(); ctx.arc(-1.5, -4, 1.6, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = dark; ctx.lineWidth = 4; // tolling arm + hammer
+    ctx.beginPath(); ctx.moveTo(15, 2); ctx.lineTo(28, -14); ctx.stroke();
+    ctx.fillStyle = "#6a6b74"; ctx.fillRect(23, -24, 13, 11);
+    ctx.strokeStyle = "rgba(0,0,0,0.4)"; ctx.lineWidth = 1.5; ctx.strokeRect(23, -24, 13, 11);
   }
   ctx.restore();
 }
@@ -470,7 +509,7 @@ function drawEndScreen(ctx, state, ui) {
     text(ctx, u.hp > 0 ? u.hp + " HP" : "fallen", ux, 470, 13, u.hp > 0 ? "#a8d8a8" : "#ff8a7a", "center", 700);
   });
   if (state.screen === "campaign") {
-    text(ctx, "All three missions cleared. The emberline holds.", cx, 522, 19, DIM, "center", 700);
+    text(ctx, "All four missions cleared. The emberline holds.", cx, 522, 19, DIM, "center", 700);
   } else if (won && state.missionIdx < MISSIONS.length - 1) {
     text(ctx, "Next: " + MISSIONS[state.missionIdx + 1].name, cx, 522, 19, DIM, "center", 700);
   }
@@ -502,7 +541,7 @@ function drawTitle(ctx, state, ui, time) {
   const how = [
     "Move on blue dots, strike red outlines. Forest and hills give cover; high ground adds attack.",
     "Allies beside an enemy flank it: +10% hit and +1 damage each. Watch the initiative bar (top right).",
-    "Each unit: move, then attack / ability / heal / wait. Three missions; the map ends when the enemy falls.",
+    "Each unit: move, then attack / ability / heal / brace (+5 ward). Four missions; the map ends when the enemy falls.",
   ];
   how.forEach((l, i) => text(ctx, l, cx, 404 + i * 28, 16.5, DIM, "center", 600));
   for (const b of ui.buttons || []) {
